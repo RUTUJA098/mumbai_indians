@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mumbai Indians Fan Hub</title>
+  <style>
+    /* Reset & base styles */
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #004aad, #1e3d86);
+      color: #f0e5d8;
+      min-height: 100vh;
+      scroll-behavior: smooth;
+    }
+
+    a {
+      color: #f3b81f;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Header & Navbar */
+    header {
+      background: #002d72;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: auto;
+      padding: 1rem 2rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .logo img {
+      height: 40px;
+      width: auto;
+      margin-right: 0.5rem;
+      animation: rotateLogo 10s linear infinite;
+    }
+
+    @keyframes rotateLogo {
+      from {transform: rotate(0deg);}
+      to {transform: rotate(360deg);}
+    }
+
+    .logo h1 {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #f3b81f;
+      letter-spacing: 2px;
+      user-select: none;
+    }
+
+    ul.nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    ul.nav-links li {
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      position: relative;
+    }
+
+    ul.nav-links li::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: #f3b81f;
+      transition: width 0.3s;
+    }
+
+    ul.nav-links li:hover::after {
+      width: 100%;
+    }
+
+    /* Responsive Navbar */
+    @media screen and (max-width: 768px) {
+      nav {
+        padding: 1rem;
+      }
+      ul.nav-links {
+        display: none;
+      }
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1200px;
+      margin: 3rem auto 4rem;
+      padding: 0 2rem;
+      text-align: center;
+    }
+.hero img {
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  display: block;
+}
+.hero img {
+  animation: fadeInGlow 5s ease forwards;
+  border: 5px solid transparent;
+  border-radius: 10px;
+  box-shadow: 0 0 30px #f3b81f88;
+}
+
+@keyframes fadeInGlow {
+  0% {
+    opacity: 0;
+    box-shadow: 0 0 0 #f3b81f00;
+  }
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 30px #f3b81f88;
+  }
+}
+
+    .hero h2 {
+      font-size: 3rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 6px;
+      color: #f3b81f;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+      margin-bottom: 1rem;
+      animation: glow 2.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 8px #f3b81f, 0 0 16px #f3b81f;
+      }
+      to {
+        text-shadow: 0 0 16px #f3b81f, 0 0 32px #f3b81f;
+      }
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 720px;
+      margin: auto;
+      color: #d0cfcf;
+      line-height: 1.6;
+    }
+
+    /* Section containers */
+    section {
+      max-width: 1000px;
+      margin: 3rem auto;
+      padding: 0 1.5rem;
+      background: #003b91cc;
+      border-radius: 15px;
+      box-shadow: 0 0 15px #002d72;
+      animation: fadeInUp 1s ease forwards;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    section h3 {
+      color: #f3b81f;
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid #f3b81f;
+      padding-bottom: 0.5rem;
+    }
+
+    /* Team Overview */
+    #team-info p {
+      font-size: 1.1rem;
+      line-height: 1.5;
+      color: #e0e0e0;
+    }
+
+    /* Match Schedule */
+    #schedule table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 1rem;
+      text-align: center;
+      color: #f3b81f;
+    }
+
+    #schedule th, #schedule td {
+      padding: 10px 15px;
+      border: 1px solid #f3b81f;
+      transition: background 0.3s ease;
+    }
+
+    #schedule tr:nth-child(even) {
+      background: #002d72;
+    }
+
+    #schedule tr:hover {
+      background: #f3b81f;
+      color: #002d72;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    /* Players */
+    #players {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      gap: 1.75rem;
+      margin-top: 1rem;
+    }
+
+    .player-card {
+      background: #002d72cc;
+      border-radius: 15px;
+      box-shadow: 0 0 10px #f3b81faa;
+      padding: 1rem;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+    .player-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 0 25px #f3b81f;
+    }
+    .player-card img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 50%;
+      box-shadow: 0 0 12px #f3b81fcc;
+    }
+    .player-card h4 {
+      margin-top: 0.75rem;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #f3b81f;
+    }
+    .player-card p {
+      font-size: 0.95rem;
+      margin-top: 0.4rem;
+      color: #e0d784;
+    }
+
+    /* Stats */
+    #stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+    .stat-item {
+      background: #003b91cc;
+      padding: 1rem 2rem;
+      border-radius: 15px;
+      box-shadow: 0 0 15px #002d72;
+      text-align: center;
+      flex: 1 1 200px;
+      color: #f3b81f;
+      font-weight: 700;
+      font-size: 1.4rem;
+      transition: background 0.3s ease;
+      cursor: default;
+    }
+    .stat-item:hover {
+      background: #f3b81f;
+      color: #002d72;
+      box-shadow: 0 0 25px #f3b81fdd;
+    }
+    .stat-label {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-top: 0.4rem;
+      color: #d1c757;
+    }
+
+    /* News updates */
+    #news ul {
+      list-style: inside disc;
+      color: #e0e0e0;
+      margin-top: 1rem;
+    }
+    #news li {
+      margin-bottom: 0.8rem;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+    #news li:hover {
+      color: #f3b81f;
+      text-decoration: underline;
+    }
+
+    /* Fan Poll */
+    #fan-poll {
+      background: #001f4dcc;
+      padding: 1.5rem 2rem;
+      border-radius: 15px;
+      box-shadow: 0 0 20px #003b91;
+      margin-top: 1rem;
+      text-align: center;
+      color: #f3b81f;
+    }
+
+    #fan-poll h3 {
+      margin-bottom: 1rem;
+      font-weight: 800;
+    }
+
+    #poll-options {
+      margin-bottom: 1rem;
+    }
+
+    .poll-option {
+      margin: 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      justify-content: center;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button#vote-btn {
+      background: #f3b81f;
+      color: #002d72;
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button#vote-btn:hover {
+      background: #ddb317;
+    }
+
+    #poll-result {
+      margin-top: 1rem;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #ffd54f;
+    }
+
+    /* Footer */
+    footer {
+      background: #002d72;
+      color: #f3b81fcc;
+      text-align: center;
+      padding: 1rem 2rem;
+      margin-top: 4rem;
+      font-size: 0.9rem;
+      user-select: none;
+    }
+
+    .social-links {
+      margin-top: 0.5rem;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .social-links a {
+      color: #f3b81fcc;
+      font-size: 1.5rem;
+      transition: color 0.3s ease;
+    }
+
+    .social-links a:hover {
+      color: #ffd54f;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo" onclick="window.scrollTo({ top:0, behavior:'smooth' })">
+      <img src="./logo.png" alt="Mumbai Indians Logo" />
+      <h1>Mumbai Indians</h1>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#team-info">Team Info</a></li>
+      <li><a href="#schedule">Match Schedule</a></li>
+      <li><a href="#players">Players</a></li>
+      <li><a href="#stats">Stats</a></li>
+      <li><a href="#news">News</a></li>
+      <li><a href="#fan-poll">Fan Poll</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" role="banner">
+  <img src="./logo.png" alt="Mumbai Indians Logo" />
+  <p>Welcome to the ultimate Mumbai Indians website — Your source for team updates, match schedules, player profiles, stats, and fan engagement. Duniya Hila Denge Hum!</p>
+</section>
+
+<section id="team-info" tabindex="0" aria-labelledby="team-info-title">
+  <h3 id="team-info-title">Team Overview</h3>
+  <p>
+    Mumbai Indians, the 5-time IPL champions, are a symbol of passion and supremacy in the IPL.
+    Known for their iconic blue and gold jersey, and led by captain Hardik Pandya and coach Mahela Jayawardene,
+    they play home matches at Wankhede Stadium, Mumbai. Rohit Sharma leads the batting charts while bowling legends
+    like Jasprit Bumrah define their bowling attack. The motto “Duniya Hila Denge Hum” means “We will rock the world.”
+  </p>
+</section>
+
+<section id="schedule" tabindex="0" aria-labelledby="schedule-title">
+  <h3 id="schedule-title">Upcoming Matches 2025 (Sample)</h3>
+  <table aria-describedby="schedule-desc">
+    <caption id="schedule-desc" style="text-align:left; padding-bottom:1rem; font-weight:600;">Upcoming IPL 2025 Mumbai Indians matches</caption>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Opponent</th>
+        <th>Venue</th>
+        <th>Time (IST)</th>
+      </tr>
+    </thead>
+    <tbody id="match-table-body">
+      <!-- Matches added by JS -->
+    </tbody>
+  </table>
+</section>
+
+<section id="players" tabindex="0" aria-labelledby="players-title">
+  <h3 id="players-title">Star Players</h3>
+  <div class="player-card" tabindex="0" aria-label="Player Rohit Sharma">
+    <img src="https://www.cricbuzz.com/a/img/v1/192x192/i1/c170362/rohit-sharma.jpg" alt="Rohit Sharma" />
+    <h4>Rohit Sharma (Captain)</h4>
+    <p>Top run-scorer, master opener, IPL five-time champ captain.</p>
+  </div>
+  <div class="player-card" tabindex="0" aria-label="Player Hardik Pandya">
+    <img src="https://www.cricbuzz.com/a/img/v1/192x192/i1/c170058/hardik-pandya.jpg" alt="Hardik Pandya" />
+    <h4>Hardik Pandya</h4>
+    <p>Captain 2025, all-rounder, aggressive middle-order batsman.</p>
+  </div>
+  <div class="player-card" tabindex="0" aria-label="Player Jasprit Bumrah">
+    <img src="https://www.cricbuzz.com/a/img/v1/192x192/i1/c170346/jasprit-bumrah.jpg" alt="Jasprit Bumrah" />
+    <h4>Jasprit Bumrah</h4>
+    <p>Key bowler, death-overs specialist, reliable wicket-taker.</p>
+  </div>
+  <div class="player-card" tabindex="0" aria-label="Player Suryakumar Yadav">
+    <img src="https://www.cricbuzz.com/a/img/v1/192x192/i1/c187470/suryakumar-yadav.jpg" alt="Suryakumar Yadav" />
+    <h4>Suryakumar Yadav</h4>
+    <p>Dynamic batsman, cheeky strokes, big IPL contributor.</p>
+  </div>
+</section>
+
+<section id="stats" tabindex="0" aria-labelledby="stats-title">
+  <h3 id="stats-title">Team Highlights & Stats</h3>
+  <div class="stat-item" role="region" aria-label="IPL Titles won">
+    5
+    <div class="stat-label">IPL Titles</div>
+  </div>
+  <div class="stat-item" role="region" aria-label="Champions League Titles won">
+    2
+    <div class="stat-label">Champions League Twenty20 Titles</div>
+  </div>
+  <div class="stat-item" role="region" aria-label="Home ground capacity">
+    33,108
+    <div class="stat-label">Wankhede Stadium Capacity</div>
+  </div>
+  <div class="stat-item" role="region" aria-label="Team establishment year">
+    2008
+    <div class="stat-label">Founded</div>
+  </div>
+</section>
+
+<section id="news" tabindex="0" aria-labelledby="news-title">
+  <h3 id="news-title">Latest News Updates</h3>
+  <ul id="news-list" aria-live="polite" aria-atomic="true">
+    <!-- News loaded by JS -->
+  </ul>
+</section>
+
+<section id="fan-poll" tabindex="0" aria-labelledby="fan-poll-title">
+  <h3 id="fan-poll-title">Fan Poll: Favorite MI Player 2025</h3>
+  <form id="poll-form" aria-describedby="poll-desc">
+    <div id="poll-desc" class="sr-only">
+      Choose your favorite Mumbai Indians player for 2025 and submit your vote.
+    </div>
+    <div id="poll-options">
+      <label class="poll-option">
+        <input type="radio" name="player" value="Rohit Sharma" required />
+        Rohit Sharma
+      </label>
+      <label class="poll-option">
+        <input type="radio" name="player" value="Hardik Pandya" />
+        Hardik Pandya
+      </label>
+      <label class="poll-option">
+        <input type="radio" name="player" value="Jasprit Bumrah" />
+        Jasprit Bumrah
+      </label>
+      <label class="poll-option">
+        <input type="radio" name="player" value="Suryakumar Yadav" />
+        Suryakumar Yadav
+      </label>
+    </div>
+    <button id="vote-btn" type="submit" aria-live="polite">Submit Vote</button>
+  </form>
+  <div id="poll-result" aria-live="polite" role="alert"></div>
+</section>
+
+<footer>
+  <p>© 2025 Mumbai Indians Fan Hub. All rights reserved.</p>
+  <div class="social-links" aria-label="Mumbai Indians social media">
+    <a href="https://www.instagram.com/mumbaiindians" target="_blank" rel="noopener" aria-label="Instagram"><svg height="24" width="24" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.206.056 2.006.25 2.474.415a4.92 4.92 0 0 1 1.675 1.092 4.92 4.92 0 0 1 1.092 1.675c.165.468.359 1.268.415 2.474.059 1.266.07 1.645.07 4.85s-.012 3.584-.07 4.85c-.056 1.206-.25 2.006-.415 2.474a4.902 4.902 0 0 1-2.767 2.767c-.468.165-1.268.359-2.474.415-1.266.059-1.645.07-4.85.07s-3.584-.012-4.85-.07c-1.206-.056-2.006-.25-2.474-.415a4.937 4.937 0 0 1-1.675-1.092 4.937 4.937 0 0 1-1.092-1.675c-.165-.468-.359-1.268-.415-2.474C2.175 15.747 2.163 15.368 2.163 12s.012-3.584.07-4.85c.056-1.206.25-2.006.415-2.474a4.908 4.908 0 0 1 1.092-1.675 4.908 4.908 0 0 1 1.675-1.092c.468-.165 1.268-.359 2.474-.415C8.416 2.175 8.796 2.163 12 2.163M12 0C8.741 0 8.332.013 7.052.072 5.771.13 4.675.398 3.758.812a7.074 7.074 0 0 0-2.56 1.616A7.054 7.054 0 0 0 .837 4.989c-.414.917-.682 2.013-.74 3.294C.013 8.332 0 8.741 0 12c0 3.259.013 3.668.072 4.948.058 1.281.326 2.377.74 3.294a7.042 7.042 0 0 0 1.616 2.56 7.042 7.042 0 0 0 2.56 1.616c.917.414 2.013.682 3.294.74 1.28.058 1.689.072 4.948.072s3.668-.013 4.948-.072c1.281-.058 2.377-.326 3.294-.74a7.053 7.053 0 0 0 2.56-1.616 7.053 7.053 0 0 0 1.616-2.56c.414-.917.682-2.013.74-3.294.058-1.28.072-1.689.072-4.948s-.013-3.668-.072-4.948c-.058-1.281-.326-2.377-.74-3.294a7.039 7.039 0 0 0-1.616-2.56 7.039 7.039 0 0 0-2.56-1.616c-.917-.414-2.013-.682-3.294-.74C15.668.013 15.259 0 12 0z"/><circle cx="12" cy="12" r="3.6"/></svg></a>
+    <a href="https://twitter.com/mumbaiindians" target="_blank" rel="noopener" aria-label="Twitter"><svg height="24" width="24" fill="currentColor" viewBox="0 0 24 24"><path d="M23.954 4.569c-.885.39-1.83.654-2.825.775 1.014-.608 1.794-1.574 2.163-2.724-.951.56-2.005.964-3.127 1.186-.897-.952-2.173-1.55-3.591-1.55-2.717 0-4.92 2.2-4.92 4.917 0 .39.045.765.127 1.124-4.09-.205-7.719-2.163-10.148-5.142-.423.724-.666 1.568-.666 2.472 0 1.708.87 3.216 2.188 4.099-.807-.025-1.566-.248-2.228-.616v.062c0 2.385 1.693 4.374 3.946 4.827-.413.112-.851.171-1.301.171-.316 0-.624-.03-.925-.086.631 1.953 2.445 3.377 4.604 3.417-1.68 1.319-3.808 2.105-6.102 2.105-.395 0-.781-.023-1.17-.067 2.18 1.397 4.768 2.214 7.557 2.214 9.054 0 14-7.496 14-13.986 0-.209 0-.42-.015-.63.961-.689 1.8-1.56 2.46-2.548l-.047-.02z"/></svg></a>
+    <a href="https://www.facebook.com/mumbaiindians" target="_blank" rel="noopener" aria-label="Facebook"><svg height="24" width="24" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12.073c0-5.522-4.477-10-10-10S2 6.551 2 12.073c0 5.002 3.657 9.13 8.438 9.877v-6.987H7.898v-2.89h2.54v-2.213c0-2.507 1.493-3.89 3.777-3.89 1.094 0 2.238.196 2.238.196v2.466h-1.26c-1.243 0-1.63.771-1.63 1.562v1.879h2.773l-.443 2.89h-2.33v6.987c4.781-.747 8.438-4.875 8.438-9.877z"/></svg></a>
+  </div>
+</footer>
+
+<script>
+  // Match schedule sample data (could fetch live data if connected to API)
+  const matches = [
+    { date: 'March 31, 2025', opponent: 'Kolkata Knight Riders', venue: 'Mumbai', time: '7:30 PM' },
+    { date: 'May 21, 2025', opponent: 'Delhi Capitals', venue: 'Mumbai', time: '7:30 PM' },
+    { date: 'May 26, 2025', opponent: 'Punjab Kings', venue: 'Jaipur', time: '7:30 PM' },
+  ];
+
+  // Populate Match Schedule Table
+  const matchTableBody = document.getElementById('match-table-body');
+  matches.forEach(match => {
+    const row = document.createElement('tr');
+    row.innerHTML = `
+      <td>${match.date}</td>
+      <td>${match.opponent}</td>
+      <td>${match.venue}</td>
+      <td>${match.time}</td>
+    `;
+    matchTableBody.appendChild(row);
+  });
+
+  // Latest News sample data (representative)
+  const newsItems = [
+    {
+      title: "Mumbai Indians sign new promising all-rounder for IPL 2025",
+      url: "https://www.mumbaiindians.com/news"
+    },
+    {
+      title: "Hardik Pandya leads Mumbai Indians into new season with high hopes",
+      url: "https://www.espncricinfo.com/team/mumbai-indians-335978"
+    },
+    {
+      title: "Mumbai Indians preparation underway at Wankhede Stadium",
+      url: "https://www.mumbaiindians.com/news"
+    },
+    {
+      title: "IPL 2025: MI’s star performances and match highlights",
+      url: "https://www.iplt20.com/teams/mumbai-indians"
+    }
+  ];
+
+  const newsList = document.getElementById('news-list');
+  newsItems.forEach(item => {
+    const li = document.createElement('li');
+    li.innerHTML = `<a href="${item.url}" target="_blank" rel="noopener">${item.title}</a>`;
+    newsList.appendChild(li);
+  });
+
+  // Fan poll interaction
+  const pollForm = document.getElementById('poll-form');
+  const pollResult = document.getElementById('poll-result');
+  let pollVotes = {
+    "Rohit Sharma": 0,
+    "Hardik Pandya": 0,
+    "Jasprit Bumrah": 0,
+    "Suryakumar Yadav": 0
+  };
+
+  pollForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const formData = new FormData(pollForm);
+    const selectedPlayer = formData.get('player');
+    if (selectedPlayer) {
+      pollVotes[selectedPlayer]++;
+      // Show results
+      const totalVotes = Object.values(pollVotes).reduce((a,b) => a+b, 0);
+      let resultHTML = `<strong>Poll Results:</strong><br/>`;
+      for (const player in pollVotes) {
+        const percent = ((pollVotes[player]/totalVotes) * 100).toFixed(1);
+        resultHTML += `${player}: ${pollVotes[player]} votes (${percent}%)<br/>`;
+      }
+      pollResult.innerHTML = resultHTML;
+      pollForm.reset();
+    }
+  });
+
+  // Scroll reveal animation on sections
+  const sections = document.querySelectorAll('section');
+  const revealOnScroll = () => {
+    const scrollPos = window.scrollY + window.innerHeight * 0.7;
+    sections.forEach(sec => {
+      if(scrollPos > sec.offsetTop) {
+        sec.classList.add('visible');
+      }
+    });
+  };
+
+  window.addEventListener('scroll', revealOnScroll);
+  window.addEventListener('load', revealOnScroll);
+</script>
+
+</body>
+</html>
